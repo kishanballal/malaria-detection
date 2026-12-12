@@ -1,5 +1,5 @@
 // Keeps the app and the model on the phone so it works without internet.
-const CACHE = "malaria-offline-v1";
+const CACHE = "malaria-offline-v2";
 const CORE = [
   "./", "index.html", "app.js", "worker.js", "pipeline.js", "style.css", "manifest.json", "icon.svg",
   "ort/ort.wasm.min.js", "ort/ort-wasm-simd-threaded.mjs", "ort/ort-wasm-simd-threaded.wasm",

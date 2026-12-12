@@ -32,7 +32,7 @@ worker.onmessage = (e) => {
   if (d.type === "ready") { if (d.model === $("model").value) modelReady(d.model); else ready[d.model] = true; }
   else if (d.type === "progress") { $("barFill").style.width = (100 * d.frac).toFixed(0) + "%"; $("busyText").textContent = d.text; }
   else if (d.type === "result") showResult(d.result);
-  else if (d.type === "error") { done(); showErr("Analysis failed: " + d.message); }
+  else if (d.type === "error") { done(); showErr("Problem: " + d.message); $("modelState").textContent = "Model not loaded."; }
 };
 
 function pick(e) {

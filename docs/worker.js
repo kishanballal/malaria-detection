@@ -7,8 +7,13 @@ const sessions = {};
 async function load(model) {
   if (!sessions[model]) {
     const base = new URL(`models/${model}/`, self.location.href).href;
-    const info = await (await fetch(base + "model_info.json")).json();
-    const sess = await ort.InferenceSession.create(base + "model.onnx", { executionProviders: ["wasm"] });
+    const r1 = await fetch(base + "model_info.json");
+    if (!r1.ok) throw new Error(`model_info.json not found (HTTP ${r1.status}) at ${base}`);
+    const info = await r1.json();
+    const r2 = await fetch(base + "model.onnx");
+    if (!r2.ok) throw new Error(`model.onnx not found (HTTP ${r2.status}) at ${base}`);
+    const bytes = new Uint8Array(await r2.arrayBuffer());
+    const sess = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
     sessions[model] = { info, sess };
   }
   return sessions[model];
