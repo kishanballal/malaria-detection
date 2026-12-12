@@ -79,12 +79,14 @@ function showResult(r) {
   done();
   lastResult = r;
   const d = $("diag");
-  d.textContent = r.diagnosis;
-  d.className = "diag " + (r.diagnosis === "UNINFECTED" ? "neg" : "pos");
+  const tooSmall = Math.max(r.width, r.height) < 3000;   // training photos are 4032 x 3024
+  d.textContent = tooSmall ? "PHOTO TOO SMALL" : r.diagnosis;
+  d.className = "diag " + (tooSmall ? "unk" : r.diagnosis === "UNINFECTED" ? "neg" : "pos");
   $("nF").textContent = r.falciparum_spots; $("nV").textContent = r.vivax_spots; $("nC").textContent = r.candidates;
   $("mT").textContent = r.model_title; $("sec").textContent = r.seconds.toFixed(1) + " s";
   const warn = [];
-  if (r.width !== 4032 || r.height !== 3024) warn.push(`This photo is ${r.width} x ${r.height}, not 4032 x 3024 like the training photos, so the result is less reliable.`);
+  if (tooSmall) warn.push(`This photo was shrunk to ${r.width} x ${r.height}. The model needs the full-size photo (4032 x 3024): when shrunk, white blood cells look like parasites and the answer is meaningless (model guess: ${r.diagnosis}). Use the original camera file; on WhatsApp send it as a Document, not as a photo.`);
+  else if (r.width !== 4032 || r.height !== 3024) warn.push(`This photo is ${r.width} x ${r.height}, not 4032 x 3024 like the training photos, so the result is less reliable.`);
   if (r.candidates === 0) warn.push("No stained spots were found. Is this a thick blood smear photo taken through the microscope?");
   $("warn").innerHTML = warn.map((w) => `<li>${w}</li>`).join("");
   draw();

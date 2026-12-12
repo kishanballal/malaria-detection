@@ -40,3 +40,4 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 10
 #marked { width: 100%; border-radius: 10px; margin-top: 8px; display: block; }
 .toggle { display: flex; gap: 8px; align-items: center; font-size: .9rem; margin-top: 6px; }
 .toggle input { width: 20px; height: 20px; }
+.diag.unk { background: #6b6b73; font-size: 1.3rem; }
