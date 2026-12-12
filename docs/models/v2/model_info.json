@@ -1,0 +1,47 @@
+{
+  "title": "Version 2 (EfficientNet-b0 + not_parasite class)",
+  "classes": [
+    "falciparum",
+    "not_parasite",
+    "vivax"
+  ],
+  "inputSize": [
+    224,
+    224
+  ],
+  "patch": 96,
+  "norm": "photo",
+  "ref": {
+    "mu": [
+      77.31623277854713,
+      13.787010426054566,
+      -14.47500287000692
+    ],
+    "sd": [
+      9.65102526846335,
+      8.458388553745497,
+      8.987175836080946
+    ]
+  },
+  "minScore": 0.95,
+  "T": 1,
+  "det": {
+    "contrast": 20,
+    "minArea": 8,
+    "maxArea": 6000,
+    "maxCand": 1500
+  },
+  "inputNormalization": "zscore",
+  "inputMean": [
+    191.777587890625,
+    163.78009033203125,
+    211.9324188232422
+  ],
+  "inputStd": [
+    35.649620056152344,
+    46.33998489379883,
+    19.326114654541016
+  ],
+  "exportedOn": "2026-12-12 08:45",
+  "appManualNorm": false
+}

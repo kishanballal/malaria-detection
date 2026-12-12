@@ -57,3 +57,11 @@ The final model, `stage3_models_full/M3_efficientnetb0_finetuned.mat` (16 MB), i
 ## Requirements
 
 MATLAB with Deep Learning, Image Processing, Statistics and Machine Learning, and Computer Vision toolboxes, plus the EfficientNet-b0 support package. Trained on an RTX 5060 8 GB (stage 3 took about 3 h 40 min).
+
+## Offline phone app (research prototype)
+
+`docs/` is a web app that runs the model entirely on a phone (ONNX Runtime Web),
+published with GitHub Pages: https://kishanballal.github.io/malaria-detection/
+Open it once, choose "Add to Home screen", and it then works without internet.
+It is a student research prototype, not a medical device, and must not be used
+for diagnosis.
